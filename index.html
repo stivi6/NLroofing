@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North London Roofing — Architectural Roof Systems &amp; Advanced Engineering</title>
+  <meta name="description" content="North London Roofing specialises in premium structural slate systems, bespoke leadwork, and high-performance flat roof installations across North London. Call 07405 315 181.">
+  <meta name="theme-color" content="#1E2022">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM TOKENS
+       ============================================================ */
+    :root {
+      --zinc-dark:      #1E2022;
+      --zinc-light:     #F4F6F7;
+      --safety-orange:  #E65F2B;
+      --rebar-grey:     #6B7280;
+      --white-pure:     #FFFFFF;
+      --modal-overlay:  rgba(30, 32, 34, 0.98);
+
+      --zinc-mid:       #252829;
+      --zinc-panel:     #2A2D30;
+      --zinc-border:    rgba(107, 114, 128, 0.28);
+      --zinc-border-lt: rgba(107, 114, 128, 0.15);
+
+      --fs-hero:    clamp(2.5rem,  6vw + 1rem,  5.5rem);
+      --fs-section: clamp(1.8rem,  4vw + 1rem,  3rem);
+      --fs-body:    clamp(1rem,    1vw + 0.5rem, 1.15rem);
+      --fs-sub:     clamp(1.05rem, 2vw + 0.4rem, 1.35rem);
+      --fs-label:   clamp(0.68rem, 0.4vw + 0.6rem, 0.82rem);
+
+      --font-display: 'Archivo', 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', 'Public Sans', sans-serif;
+      --font-mono:    'Space Grotesk', monospace;
+
+      --pad-section: clamp(4rem, 8vw, 8rem);
+      --pad-inline:  clamp(1.5rem, 5vw, 4rem);
+      --radius:      2px;
+
+      --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --t-base:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --t-slow:   0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--zinc-dark);
+      color: var(--zinc-light);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: rgba(230, 95, 43, 0.38);
+      color: var(--white-pure);
+    }
+
+    ::-webkit-scrollbar        { width: 5px; }
+    ::-webkit-scrollbar-track  { background: var(--zinc-dark); }
+    ::-webkit-scrollbar-thumb  { background: rgba(107, 114, 128, 0.45); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--safety-orange); }
+
+    :focus-visible {
+      outline: 2px solid var(--safety-orange);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.15rem var(--pad-inline);
+      background: rgba(30, 32, 34, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--zinc-border);
+      transition: transform var(--t-base);
+    }
+
+    .nav.nav--hidden {
+      transform: translateY(-100%);
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(0.82rem, 1.2vw + 0.5rem, 1.05rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-pure);
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav__logo em {
+      font-style: normal;
+      color: var(--safety-orange);
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.58rem 1.3rem;
+      border: 1.5px solid var(--safety-orange);
+      color: var(--safety-orange);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.68rem, 0.8vw + 0.45rem, 0.82rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background var(--t-base), color var(--t-base);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav__cta:hover,
+    .nav__cta:focus-visible {
+      background: var(--safety-orange);
+      color: var(--white-pure);
+    }
+
+    .nav__cta svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.78rem, 1vw + 0.45rem, 0.9rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      padding: 0.9rem 2rem;
+      border: none;
+      cursor: pointer;
+      transition: background var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .btn--primary { background: var(--safety-orange); color: var(--white-pure); }
+    .btn--primary:hover, .btn--primary:focus-visible {
+      background: #cc5424;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(230, 95, 43, 0.38);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--white-pure);
+      border: 1.5px solid rgba(244, 246, 247, 0.38);
+    }
+    .btn--outline:hover, .btn--outline:focus-visible {
+      border-color: var(--white-pure);
+      background: rgba(244, 246, 247, 0.07);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--pad-section) var(--pad-inline);
+      padding-block-start: calc(var(--pad-section) + 5rem);
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/5401232/pexels-photo-5401232.jpeg?auto=compress&w=1260&h=750&dpr=2');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        170deg,
+        rgba(30, 32, 34, 0.45) 0%,
+        rgba(30, 32, 34, 0.72) 45%,
+        rgba(30, 32, 34, 0.97) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: min(840px, 100%);
+    }
+
+    .hero__tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      border: 1px solid var(--safety-orange);
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-hero);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--white-pure);
+      margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--safety-orange);
+    }
+
+    .hero__desc {
+      font-size: var(--fs-sub);
+      color: rgba(244, 246, 247, 0.68);
+      max-width: min(560px, 100%);
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: var(--pad-inline);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, var(--safety-orange), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.35; transform: scaleY(1); }
+      50%       { opacity: 1;    transform: scaleY(1.12); }
+    }
+
+    /* ============================================================
+       SECTION UTILITIES
+       ============================================================ */
+    .section { padding: var(--pad-section) var(--pad-inline); }
+
+    .section__header { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+    .section__tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .section__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--white-pure);
+      overflow-wrap: break-word;
+    }
+
+    .section__desc {
+      margin-top: 1rem;
+      max-width: min(580px, 100%);
+      color: rgba(244, 246, 247, 0.58);
+      line-height: 1.8;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    .divider {
+      width: 3rem;
+      height: 3px;
+      background: var(--safety-orange);
+      margin-top: 1.25rem;
+    }
+
+    /* ============================================================
+       THREE PILLARS
+       ============================================================ */
+    .pillars { background: var(--zinc-mid); }
+
+    .pillars__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 0;
+      border: 1px solid var(--zinc-border);
+    }
+
+    .pillar-card {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(360px, 40vw, 520px);
+      border-right: 1px solid var(--zinc-border);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .pillar-card:focus-visible::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--safety-orange);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pillar-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--t-base), gap var(--t-base), transform var(--t-base);
+      margin-top: 0.85rem;
+    }
+
+    .pillar-card:hover .pillar-card__cta,
+    .pillar-card:focus-visible .pillar-card__cta { opacity: 1; gap: 0.75rem; transform: translateY(0); }
+    .pillar-card__cta svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .pillar-card:last-child { border-right: none; }
+
+    @media (max-width: 959px) {
+      .pillar-card { border-right: none; border-bottom: 1px solid var(--zinc-border); }
+      .pillar-card:last-child { border-bottom: none; }
+    }
+
+    .pillar-card__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+    }
+
+    .pillar-card:hover .pillar-card__img { transform: scale(1.06); }
+
+    .pillar-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 32, 34, 0.97) 0%,
+        rgba(30, 32, 34, 0.65) 50%,
+        rgba(30, 32, 34, 0.28) 100%
+      );
+      transition: background var(--t-slow);
+    }
+
+    .pillar-card:hover .pillar-card__overlay {
+      background: linear-gradient(
+        to top,
+        rgba(30, 32, 34, 0.99) 0%,
+        rgba(30, 32, 34, 0.82) 55%,
+        rgba(30, 32, 34, 0.45) 100%
+      );
+    }
+
+    .pillar-card__body {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .pillar-card__num {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw + 0.5rem, 1.55rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--white-pure);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      overflow-wrap: break-word;
+    }
+
+    .pillar-card__line {
+      width: 2rem;
+      height: 2px;
+      background: var(--safety-orange);
+      margin-bottom: 0.8rem;
+      transition: width var(--t-base);
+    }
+
+    .pillar-card:hover .pillar-card__line { width: 4rem; }
+
+    .pillar-card__desc {
+      font-size: clamp(0.83rem, 1vw + 0.45rem, 0.98rem);
+      color: rgba(244, 246, 247, 0.7);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height var(--t-slow), opacity var(--t-slow);
+      overflow-wrap: break-word;
+    }
+
+    .pillar-card:hover .pillar-card__desc {
+      max-height: 9rem;
+      opacity: 1;
+    }
+
+    /* ============================================================
+       WORKS — PERFORMANCE LEDGER
+       ============================================================ */
+    .works { background: var(--zinc-dark); }
+
+    .works__header {
+      border-left: 3px solid var(--safety-orange);
+      padding-left: 1.5rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .works__tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.75rem;
+      overflow-wrap: break-word;
+    }
+
+    .works__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 1.0;
+      color: var(--white-pure);
+      margin-bottom: 1rem;
+      overflow-wrap: break-word;
+    }
+
+    .works__sub {
+      font-size: var(--fs-body);
+      color: rgba(244, 246, 247, 0.52);
+      font-weight: 300;
+      max-width: min(620px, 100%);
+      line-height: 1.8;
+      overflow-wrap: break-word;
+    }
+
+    .works__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ============================================================
+       PROJECT WIDGET
+       ============================================================ */
+    .project-widget {
+      position: relative;
+      border: 1px solid var(--zinc-border);
+      background: var(--zinc-mid);
+      cursor: pointer;
+      transition: background var(--t-base), box-shadow var(--t-base);
+      overflow: hidden;
+      outline: none;
+    }
+
+    .project-widget::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--safety-orange);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-base);
+    }
+
+    .project-widget:hover,
+    .project-widget:focus-visible {
+      background: #303538;
+      box-shadow: 0 12px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-widget:hover::after,
+    .project-widget:focus-visible::after { opacity: 1; }
+
+    .project-widget__thumb-wrap { overflow: hidden; position: relative; }
+
+    .project-widget__thumb {
+      width: 100%;
+      height: clamp(200px, 22vw, 270px);
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .project-widget:hover .project-widget__thumb,
+    .project-widget:focus-visible .project-widget__thumb { transform: scale(1.05); }
+
+    .project-widget__thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, var(--zinc-mid) 100%);
+    }
+
+    .project-widget__body {
+      padding: clamp(1.2rem, 2.5vw, 1.75rem);
+    }
+
+    .project-widget__log {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-widget__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 1.8vw + 0.4rem, 1.28rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--white-pure);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      overflow-wrap: break-word;
+    }
+
+    .project-widget__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-widget__meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.65rem, 0.4vw + 0.55rem, 0.78rem);
+      color: var(--rebar-grey);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .project-widget__meta-item svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--safety-orange);
+    }
+
+    .project-widget__open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.4vw + 0.6rem, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      transition: gap var(--t-base);
+    }
+
+    .project-widget:hover .project-widget__open,
+    .project-widget:focus-visible .project-widget__open { gap: 0.75rem; }
+
+    .project-widget__open svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ============================================================
+       SPEC MODAL ENGINE
+       ============================================================ */
+    .spec-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: clamp(1rem, 3vw, 2rem);
+      align-items: flex-start;
+      justify-content: center;
+      transition: opacity var(--t-base);
+    }
+
+    .spec-modal-overlay.is-active {
+      display: flex;
+      pointer-events: all;
+    }
+
+    .spec-modal-overlay.is-visible { opacity: 1; }
+
+    .spec-modal {
+      position: relative;
+      width: min(1080px, 100%);
+      margin: auto;
+      background: var(--zinc-mid);
+      border: 1px solid var(--zinc-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+      .spec-modal { grid-template-columns: 1fr; }
+    }
+
+    .spec-modal__close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.4vw + 0.54rem, 0.75rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      background: var(--zinc-mid);
+      border: 1px solid var(--zinc-border);
+      padding: 0.42rem 0.88rem;
+      transition: color var(--t-base), border-color var(--t-base);
+      white-space: nowrap;
+      border-radius: var(--radius);
+    }
+
+    .spec-modal__close:hover,
+    .spec-modal__close:focus-visible {
+      color: var(--safety-orange);
+      border-color: var(--safety-orange);
+    }
+
+    .spec-modal__sheet {
+      padding: clamp(3.5rem, 5vw, 4.5rem) clamp(1.75rem, 3.5vw, 3rem) clamp(2rem, 4vw, 3rem);
+      border-right: 1px solid var(--zinc-border);
+      overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+      .spec-modal__sheet {
+        border-right: none;
+        border-bottom: 1px solid var(--zinc-border);
+        padding-top: 4rem;
+      }
+    }
+
+    .spec-modal__log {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.65rem;
+    }
+
+    .spec-modal__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw + 0.5rem, 1.9rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--white-pure);
+      margin-bottom: 0.65rem;
+      overflow-wrap: break-word;
+    }
+
+    .spec-modal__scope {
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.4vw + 0.6rem, 0.8rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      overflow-wrap: break-word;
+    }
+
+    .spec-modal__scope::before {
+      content: '';
+      display: inline-block;
+      width: 1.5rem;
+      height: 2px;
+      background: var(--safety-orange);
+      flex-shrink: 0;
+    }
+
+    .spec-modal__divider {
+      width: 100%;
+      height: 1px;
+      background: var(--zinc-border);
+      margin: 1.5rem 0;
+    }
+
+    .spec-modal__label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.65rem;
+    }
+
+    .spec-modal__body {
+      font-size: clamp(0.88rem, 1vw + 0.45rem, 1.02rem);
+      color: rgba(244, 246, 247, 0.72);
+      line-height: 1.82;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    .spec-modal__specs {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--zinc-border-lt);
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-row__key {
+      font-family: var(--font-mono);
+      font-size: clamp(0.65rem, 0.38vw + 0.58rem, 0.76rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      min-width: 130px;
+      flex-shrink: 0;
+      padding-top: 0.05rem;
+    }
+
+    .spec-row__val {
+      font-size: clamp(0.82rem, 0.8vw + 0.48rem, 0.94rem);
+      color: rgba(244, 246, 247, 0.82);
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      flex: 1;
+    }
+
+    .spec-modal__media {
+      padding: clamp(3.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      overflow: hidden;
+    }
+
+    .spec-modal__fig {
+      position: relative;
+      border: 1px solid var(--zinc-border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .spec-modal__fig img {
+      width: 100%;
+      height: clamp(180px, 18vw, 250px);
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .spec-modal__fig:hover img { transform: scale(1.04); }
+
+    .spec-modal__caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.42rem 0.8rem;
+      background: rgba(30, 32, 34, 0.9);
+      font-family: var(--font-mono);
+      font-size: clamp(0.6rem, 0.35vw + 0.52rem, 0.7rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 247, 0.62);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       VERIFICATION STRIP
+       ============================================================ */
+    .verify-strip {
+      background: var(--zinc-panel);
+      border-top: 1px solid var(--zinc-border);
+      border-bottom: 1px solid var(--zinc-border);
+      padding: clamp(3rem, 7vw, 6rem) var(--pad-inline);
+    }
+
+    .verify-strip__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .verify-strip__left {
+      flex: 1;
+      min-width: min(280px, 100%);
+    }
+
+    .verify-strip__tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .verify-strip__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw + 0.5rem, 2.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      color: var(--white-pure);
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+      overflow-wrap: break-word;
+    }
+
+    .verify-strip__body {
+      font-size: clamp(0.85rem, 1vw + 0.4rem, 0.98rem);
+      color: rgba(244, 246, 247, 0.52);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: min(460px, 100%);
+      overflow-wrap: break-word;
+      margin-bottom: 2rem;
+    }
+
+    .verify-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+    }
+
+    .verify-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+
+    .verify-stat__num {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw + 0.5rem, 2.3rem);
+      font-weight: 900;
+      color: var(--white-pure);
+      line-height: 1;
+    }
+
+    .verify-stat__num em {
+      font-style: normal;
+      color: var(--safety-orange);
+    }
+
+    .verify-stat__label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.38vw + 0.54rem, 0.73rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+    }
+
+    .verify-strip__right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .tiktok-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.8rem;
+      background: var(--zinc-dark);
+      border: 1.5px solid var(--zinc-border);
+      color: var(--white-pure);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.75rem, 0.8vw + 0.45rem, 0.88rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color var(--t-base), color var(--t-base), background var(--t-base), transform var(--t-base), box-shadow var(--t-base);
+      border-radius: var(--radius);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tiktok-btn:hover, .tiktok-btn:focus-visible {
+      border-color: var(--safety-orange);
+      background: rgba(230, 95, 43, 0.08);
+      color: var(--safety-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .tiktok-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--zinc-dark);
+      padding: var(--pad-section) var(--pad-inline);
+      border-top: 1px solid var(--zinc-border);
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    @media (max-width: 767px) {
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.15rem, 2vw + 0.5rem, 1.6rem);
+      letter-spacing: 0.1em;
+      color: var(--white-pure);
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      overflow-wrap: break-word;
+    }
+
+    .footer__logo em { font-style: normal; color: var(--safety-orange); }
+
+    .footer__tagline {
+      font-size: clamp(0.82rem, 0.9vw + 0.42rem, 0.95rem);
+      color: rgba(244, 246, 247, 0.42);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: min(340px, 100%);
+      margin-bottom: 1.75rem;
+      overflow-wrap: break-word;
+    }
+
+    .footer__contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .footer__contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: clamp(0.82rem, 0.9vw + 0.42rem, 0.98rem);
+      color: rgba(244, 246, 247, 0.62);
+      transition: color var(--t-base);
+      overflow-wrap: break-word;
+      word-break: break-all;
+    }
+
+    .footer__contact-item:hover { color: var(--safety-orange); }
+
+    .footer__contact-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--safety-orange);
+    }
+
+    .footer__form-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw + 0.4rem, 1.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--white-pure);
+      margin-bottom: 0.6rem;
+      overflow-wrap: break-word;
+    }
+
+    .footer__form-sub {
+      font-size: clamp(0.8rem, 0.8vw + 0.42rem, 0.93rem);
+      color: rgba(244, 246, 247, 0.42);
+      margin-bottom: 1.75rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-field { display: flex; flex-direction: column; gap: 0.32rem; }
+
+    .form-field label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.38vw + 0.56rem, 0.73rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid var(--zinc-border);
+      color: var(--zinc-light);
+      font-family: var(--font-body);
+      font-size: clamp(0.83rem, 0.8vw + 0.48rem, 0.95rem);
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--safety-orange);
+      box-shadow: 0 0 0 3px rgba(230, 95, 43, 0.14);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(107, 114, 128, 0.58); }
+
+    .form-field select option {
+      background: var(--zinc-panel);
+      color: var(--zinc-light);
+    }
+
+    .form-field textarea { resize: vertical; min-height: 108px; }
+
+    .form-success {
+      display: none;
+      padding: 0.9rem 1.15rem;
+      background: rgba(230, 95, 43, 0.1);
+      border: 1px solid var(--safety-orange);
+      font-family: var(--font-mono);
+      font-size: clamp(0.68rem, 0.4vw + 0.6rem, 0.8rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      border-radius: var(--radius);
+      overflow-wrap: break-word;
+    }
+
+    /* ============================================================
+       FOOTER BOTTOM
+       ============================================================ */
+    .footer__bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--zinc-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer__copy {
+      font-family: var(--font-mono);
+      font-size: clamp(0.6rem, 0.38vw + 0.54rem, 0.73rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(107, 114, 128, 0.55);
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+
+    .footer__links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+    .footer__link {
+      font-family: var(--font-mono);
+      font-size: clamp(0.6rem, 0.38vw + 0.52rem, 0.72rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(107, 114, 128, 0.55);
+      transition: color var(--t-base);
+    }
+
+    .footer__link:hover { color: var(--safety-orange); }
+
+    /* ============================================================
+       SERVICE SPEC MODAL (single-column panel)
+       ============================================================ */
+    .svc-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: clamp(1rem, 3vw, 2rem);
+      align-items: flex-start;
+      justify-content: center;
+      transition: opacity var(--t-base);
+    }
+
+    .svc-modal-overlay.is-active { display: flex; pointer-events: all; }
+    .svc-modal-overlay.is-visible { opacity: 1; }
+
+    .svc-modal {
+      position: relative;
+      width: min(780px, 100%);
+      margin: auto;
+      background: var(--zinc-mid);
+      border: 1px solid var(--zinc-border);
+      overflow: hidden;
+    }
+
+    .svc-modal__close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.4vw + 0.54rem, 0.75rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      background: var(--zinc-mid);
+      border: 1px solid var(--zinc-border);
+      padding: 0.42rem 0.88rem;
+      transition: color var(--t-base), border-color var(--t-base);
+      white-space: nowrap;
+      border-radius: var(--radius);
+    }
+
+    .svc-modal__close:hover,
+    .svc-modal__close:focus-visible { color: var(--safety-orange); border-color: var(--safety-orange); }
+
+    .svc-modal__inner {
+      padding: clamp(3.5rem, 5vw, 4.5rem) clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .svc-modal__num {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.55rem;
+    }
+
+    .svc-modal__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw + 0.5rem, 2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--white-pure);
+      margin-bottom: 0.65rem;
+      overflow-wrap: break-word;
+    }
+
+    .svc-modal__divider {
+      width: 100%;
+      height: 1px;
+      background: var(--zinc-border);
+      margin: 1.5rem 0;
+    }
+
+    .svc-modal__label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .svc-modal__body {
+      font-size: clamp(0.9rem, 1vw + 0.48rem, 1.05rem);
+      color: rgba(244, 246, 247, 0.72);
+      line-height: 1.85;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    .svc-modal__features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .svc-feature {
+      border: 1px solid var(--zinc-border);
+      padding: 1.1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .svc-feature__label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.38vw + 0.55rem, 0.72rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .svc-feature__val {
+      font-size: clamp(0.82rem, 0.8vw + 0.48rem, 0.94rem);
+      color: rgba(244, 246, 247, 0.82);
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .svc-modal__cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--zinc-border);
+    }
+
+    /* ============================================================
+       WORKFLOW — SYSTEM EXECUTION
+       ============================================================ */
+    .workflow {
+      background: var(--zinc-mid);
+      padding: var(--pad-section) var(--pad-inline);
+    }
+
+    .workflow__header {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      border-left: 3px solid var(--safety-orange);
+      padding-left: 1.5rem;
+    }
+
+    .workflow__tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.65rem;
+    }
+
+    .workflow__title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 1.0;
+      color: var(--white-pure);
+      overflow-wrap: break-word;
+    }
+
+    .workflow__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0;
+      border: 1px solid var(--zinc-border);
+    }
+
+    .workflow-step {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border-right: 1px solid var(--zinc-border);
+      position: relative;
+    }
+
+    .workflow-step:last-child { border-right: none; }
+
+    @media (max-width: 839px) {
+      .workflow-step { border-right: none; border-bottom: 1px solid var(--zinc-border); }
+      .workflow-step:last-child { border-bottom: none; }
+    }
+
+    .workflow-step__num {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 4vw + 0.5rem, 3.2rem);
+      font-weight: 900;
+      color: rgba(230, 95, 43, 0.18);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .workflow-step__phase {
+      font-family: var(--font-mono);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--safety-orange);
+      margin-bottom: 0.65rem;
+      display: block;
+      overflow-wrap: break-word;
+    }
+
+    .workflow-step__title {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.5vw + 0.4rem, 1.18rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--white-pure);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      overflow-wrap: break-word;
+    }
+
+    .workflow-step::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--safety-orange);
+      transition: height var(--t-slow);
+    }
+
+    .workflow-step:hover::before { height: 100%; }
+
+    .workflow-step__desc {
+      font-size: clamp(0.82rem, 0.9vw + 0.42rem, 0.95rem);
+      color: rgba(244, 246, 247, 0.58);
+      line-height: 1.75;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    /* ============================================================
+       COMPARISON TABLE
+       ============================================================ */
+    .spec-table-section {
+      background: var(--zinc-dark);
+      padding: var(--pad-section) var(--pad-inline);
+    }
+
+    .spec-table-section__header {
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--zinc-border);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    .spec-table thead tr {
+      background: var(--zinc-mid);
+      border-bottom: 2px solid var(--safety-orange);
+    }
+
+    .spec-table th {
+      font-family: var(--font-mono);
+      font-size: clamp(0.65rem, 0.4vw + 0.58rem, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      padding: 1rem 1.25rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .spec-table th:first-child { color: var(--zinc-light); }
+    .spec-table th:nth-child(2) { color: var(--safety-orange); }
+
+    .spec-table tbody tr {
+      border-bottom: 1px solid var(--zinc-border);
+      transition: background var(--t-base);
+    }
+
+    .spec-table tbody tr:last-child { border-bottom: none; }
+    .spec-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+    .spec-table td {
+      padding: 1.1rem 1.25rem;
+      font-size: clamp(0.82rem, 0.8vw + 0.48rem, 0.95rem);
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    .spec-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: clamp(0.65rem, 0.38vw + 0.58rem, 0.76rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rebar-grey);
+      white-space: nowrap;
+    }
+
+    .spec-table__us {
+      color: var(--zinc-light);
+      font-weight: 500;
+    }
+
+    .spec-table__us strong {
+      color: var(--white-pure);
+      font-weight: 700;
+    }
+
+    .spec-table__them {
+      color: rgba(107, 114, 128, 0.7);
+      font-style: italic;
+    }
+
+    .spec-check {
+      display: inline-block;
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--safety-orange);
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .spec-cross {
+      display: inline-block;
+      width: 0.55rem;
+      height: 0.55rem;
+      background: rgba(107, 114, 128, 0.4);
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 599px) {
+      .spec-table, .spec-table thead, .spec-table tbody,
+      .spec-table th, .spec-table td, .spec-table tr { display: block; width: 100%; }
+      .spec-table thead tr { display: none; }
+      .spec-table tr { border-bottom: 1px solid var(--zinc-border); padding: 0.75rem 0; }
+      .spec-table tr:last-child { border-bottom: none; }
+      .spec-table td {
+        padding: 0.4rem 1rem;
+        position: relative;
+        overflow-wrap: break-word;
+      }
+      .spec-table td:first-child {
+        padding-top: 0.85rem;
+        font-weight: 700;
+        color: var(--safety-orange);
+        white-space: normal;
+      }
+      .spec-table { min-width: 0; }
+    }
+
+    /* ============================================================
+       FAQ ACCORDION
+       ============================================================ */
+    .faq {
+      background: var(--zinc-dark);
+      padding: 0 var(--pad-inline) var(--pad-section);
+    }
+
+    .faq__header {
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .faq__list {
+      border: 1px solid var(--zinc-border);
+      max-width: min(820px, 100%);
+    }
+
+    .faq-item + .faq-item { border-top: 1px solid var(--zinc-border); }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: clamp(1.1rem, 2.5vw, 1.6rem) clamp(1.25rem, 3vw, 1.75rem);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--t-base);
+    }
+
+    .faq-trigger:hover { background: rgba(255, 255, 255, 0.025); }
+
+    .faq-trigger__q {
+      font-family: var(--font-display);
+      font-size: clamp(0.92rem, 1.2vw + 0.5rem, 1.1rem);
+      font-weight: 700;
+      color: var(--white-pure);
+      line-height: 1.4;
+      overflow-wrap: break-word;
+    }
+
+    .faq-item.is-open .faq-trigger__q { color: var(--safety-orange); }
+
+    .faq-trigger__icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--rebar-grey);
+      transition: transform var(--t-base), color var(--t-base);
+      margin-top: 0.15rem;
+    }
+
+    .faq-item.is-open .faq-trigger__icon {
+      transform: rotate(45deg);
+      color: var(--safety-orange);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--t-slow);
+    }
+
+    .faq-item.is-open .faq-body { max-height: 400px; }
+
+    .faq-body__inner {
+      padding: 0 clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.6rem);
+      border-top: 1px solid var(--zinc-border-lt);
+    }
+
+    .faq-body__text {
+      font-size: clamp(0.88rem, 1vw + 0.45rem, 1.02rem);
+      color: rgba(244, 246, 247, 0.68);
+      line-height: 1.82;
+      font-weight: 300;
+      overflow-wrap: break-word;
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav__logo" aria-label="North London Roofing — Home">
+      NORTH LONDON <em>//</em> ROOFING
+    </a>
+    <a
+      href="https://wa.me/447405315181?text=Hello%20North%20London%20Roofing%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20a%20structural%20roofing%20inspection."
+      class="nav__cta"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Free Inspection
+    </a>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero__bg" role="img" aria-label="Industrial slate roofing architecture"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__content">
+      <span class="hero__tag">// North London // Est. 2010 // London, UK //</span>
+      <h1 class="hero__title" id="hero-title">
+        Structural<br>
+        Roofing<br>
+        <em>Systems &amp;</em><br>
+        Advanced<br>
+        Engineering
+      </h1>
+      <p class="hero__desc">
+        Premium slate systems, bespoke leadwork, and high-performance flat roof installations across North London. Built to specification. Delivered to permanence.
+      </p>
+      <div class="hero__actions">
+        <a
+          href="tel:+447405315181"
+          class="btn btn--primary"
+          aria-label="Call North London Roofing on 07405 315 181"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.7 19.79 19.79 0 011.62 3.15 2 2 0 013.6 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.9a16 16 0 006.16 6.16l.93-.93a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          07405 315 181
+        </a>
+        <a
+          href="https://wa.me/447405315181?text=Hello%20North%20London%20Roofing%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20a%20structural%20roofing%20inspection."
+          class="btn btn--outline"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Send a WhatsApp enquiry"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       THREE PILLARS — ENGINEERING DISCIPLINES
+       ============================================================ -->
+  <section class="section pillars" id="services" aria-labelledby="pillars-title">
+    <div class="section__header">
+      <span class="section__tag">// Core Competencies //</span>
+      <h2 class="section__title" id="pillars-title">Engineering<br>Disciplines</h2>
+      <div class="divider"></div>
+      <p class="section__desc">Three specialist verticals. One uncompromising standard of structural execution across North London's architectural housing stock.</p>
+    </div>
+    <div class="pillars__grid" role="list">
+
+      <article
+        class="pillar-card"
+        role="button"
+        tabindex="0"
+        aria-label="View full specification: Structural Slate Roofing"
+        onclick="openServiceModal(0)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal(0)}"
+      >
+        <img
+          class="pillar-card__img"
+          src="https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&q=80&w=1200"
+          alt="High-end structural slate roofing installation"
+          loading="lazy"
+        >
+        <div class="pillar-card__overlay" aria-hidden="true"></div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__num">[ 01 ]</span>
+          <h3 class="pillar-card__title">Structural Slate Roofing</h3>
+          <div class="pillar-card__line" aria-hidden="true"></div>
+          <p class="pillar-card__desc">Premium Welsh and Spanish slate systems, clay interlocking tiling, and full structural timber roof truss stabilisation. Every course laid to British Standards compliance.</p>
+          <span class="pillar-card__cta" aria-hidden="true">
+            View Full Spec
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article
+        class="pillar-card"
+        role="button"
+        tabindex="0"
+        aria-label="View full specification: Bespoke Leadwork"
+        onclick="openServiceModal(1)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal(1)}"
+      >
+        <img
+          class="pillar-card__img"
+          src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1200"
+          alt="Bespoke leadwork and technical flashing installation"
+          loading="lazy"
+        >
+        <div class="pillar-card__overlay" aria-hidden="true"></div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__num">[ 02 ]</span>
+          <h3 class="pillar-card__title">Bespoke Leadwork</h3>
+          <div class="pillar-card__line" aria-hidden="true"></div>
+          <p class="pillar-card__desc">Precision architectural flashing, custom valley fabrication, and technical weatherproofing details. Code 4–6 lead dressed to exacting tolerances for permanent water exclusion.</p>
+          <span class="pillar-card__cta" aria-hidden="true">
+            View Full Spec
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article
+        class="pillar-card"
+        role="button"
+        tabindex="0"
+        aria-label="View full specification: High-Performance Flat Roofs"
+        onclick="openServiceModal(2)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServiceModal(2)}"
+      >
+        <img
+          class="pillar-card__img"
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200"
+          alt="Modern high-performance flat roof system installation"
+          loading="lazy"
+        >
+        <div class="pillar-card__overlay" aria-hidden="true"></div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__num">[ 03 ]</span>
+          <h3 class="pillar-card__title">High-Performance Flat Roofs</h3>
+          <div class="pillar-card__line" aria-hidden="true"></div>
+          <p class="pillar-card__desc">Advanced GRP fiberglass systems, polyurethane liquid coatings, and modern multi-layer thermal insulation matrices. 25-year guaranteed structural integrity.</p>
+          <span class="pillar-card__cta" aria-hidden="true">
+            View Full Spec
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WORKS — PERFORMANCE LEDGER
+       ============================================================ -->
+  <section class="section works" id="works" aria-labelledby="works-title">
+    <header class="works__header">
+      <span class="works__tag">// Performance Ledger // Structural Execution Data //</span>
+      <h2 class="works__title" id="works-title">Our Works &amp;<br>Experience</h2>
+      <p class="works__sub">Select an index log to cross-examine technical specifications, weatherproofing metrics, and structural material overhauls.</p>
+    </header>
+
+    <div class="works__grid" role="list">
+
+      <article
+        class="project-widget"
+        role="button"
+        tabindex="0"
+        aria-label="Open project log 01: The Hampstead Heritage Villa"
+        onclick="openModal(0)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(0)}"
+      >
+        <div class="project-widget__thumb-wrap">
+          <img
+            class="project-widget__thumb"
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=600"
+            alt="Hampstead Heritage Villa — traditional slate overhaul"
+            loading="lazy"
+          >
+          <div class="project-widget__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="project-widget__body">
+          <p class="project-widget__log">[ LOG 01 ] — Residential Heritage</p>
+          <h3 class="project-widget__title">The Hampstead Heritage Villa</h3>
+          <div class="project-widget__meta">
+            <span class="project-widget__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Hampstead, NW3
+            </span>
+            <span class="project-widget__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Completed: March 2025
+            </span>
+          </div>
+          <span class="project-widget__open" aria-hidden="true">
+            Examine Spec Data
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article
+        class="project-widget"
+        role="button"
+        tabindex="0"
+        aria-label="Open project log 02: The Islington Flat Roof Atelier"
+        onclick="openModal(1)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(1)}"
+      >
+        <div class="project-widget__thumb-wrap">
+          <img
+            class="project-widget__thumb"
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600"
+            alt="Islington Flat Roof Atelier — GRP polyurethane system"
+            loading="lazy"
+          >
+          <div class="project-widget__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="project-widget__body">
+          <p class="project-widget__log">[ LOG 02 ] — Commercial Residential</p>
+          <h3 class="project-widget__title">The Islington Flat Roof Atelier</h3>
+          <div class="project-widget__meta">
+            <span class="project-widget__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Islington, N1
+            </span>
+            <span class="project-widget__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Completed: September 2024
+            </span>
+          </div>
+          <span class="project-widget__open" aria-hidden="true">
+            Examine Spec Data
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPEC MODAL ENGINE
+       ============================================================ -->
+  <div
+    class="spec-modal-overlay"
+    id="specModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    onclick="handleOverlayClick(event)"
+  >
+    <div class="spec-modal" id="specModal" role="document">
+      <button
+        class="spec-modal__close"
+        id="modalCloseBtn"
+        onclick="closeModal()"
+        aria-label="Close project specification index"
+        type="button"
+      >
+        [ CLOSE INDEX &times; ]
+      </button>
+
+      <!-- Left: Specification Sheet -->
+      <div class="spec-modal__sheet" id="modalSheet">
+        <p class="spec-modal__log" id="modalLog"></p>
+        <h2 class="spec-modal__title" id="modalTitle"></h2>
+        <p class="spec-modal__scope" id="modalScope"></p>
+        <div class="spec-modal__divider" aria-hidden="true"></div>
+        <p class="spec-modal__label">Project Overview</p>
+        <p class="spec-modal__body" id="modalBody"></p>
+        <div class="spec-modal__specs" id="modalSpecs"></div>
+      </div>
+
+      <!-- Right: Media Module -->
+      <div class="spec-modal__media" id="modalMedia">
+        <figure class="spec-modal__fig">
+          <img id="modalImgA" src="" alt="" loading="lazy">
+          <figcaption class="spec-modal__caption" id="modalCaptionA"></figcaption>
+        </figure>
+        <figure class="spec-modal__fig">
+          <img id="modalImgB" src="" alt="" loading="lazy">
+          <figcaption class="spec-modal__caption" id="modalCaptionB"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICE SPEC MODAL ENGINE
+       ============================================================ -->
+  <div
+    class="svc-modal-overlay"
+    id="svcModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="svcModalTitle"
+    onclick="handleSvcOverlayClick(event)"
+  >
+    <div class="svc-modal" id="svcModal" role="document">
+      <button
+        class="svc-modal__close"
+        id="svcModalCloseBtn"
+        onclick="closeSvcModal()"
+        aria-label="Close service specification"
+        type="button"
+      >
+        [ CLOSE INDEX &times; ]
+      </button>
+      <div class="svc-modal__inner">
+        <p class="svc-modal__num" id="svcModalNum"></p>
+        <h2 class="svc-modal__title" id="svcModalTitle"></h2>
+        <div class="svc-modal__divider" aria-hidden="true"></div>
+        <span class="svc-modal__label">Engineering Overview</span>
+        <p class="svc-modal__body" id="svcModalBody"></p>
+        <div class="svc-modal__features" id="svcModalFeatures"></div>
+        <div class="svc-modal__cta-row">
+          <a
+            href="https://wa.me/447405315181?text=Hello%20North%20London%20Roofing%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20a%20structural%20roofing%20inspection."
+            class="btn btn--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Request This Service
+          </a>
+          <a href="tel:+447405315181" class="btn btn--outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.7 19.79 19.79 0 011.62 3.15 2 2 0 013.6 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.9a16 16 0 006.16 6.16l.93-.93a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            07405 315 181
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       WORKFLOW — SYSTEM EXECUTION BLUEPRINT
+       ============================================================ -->
+  <section class="workflow" id="process" aria-labelledby="workflow-title">
+    <header class="workflow__header">
+      <span class="workflow__tag">// System Execution // Core Field Workflow //</span>
+      <h2 class="workflow__title" id="workflow-title">Structural<br>Execution Blueprint</h2>
+    </header>
+    <div class="workflow__grid" role="list">
+
+      <div class="workflow-step" role="listitem">
+        <div class="workflow-step__num" aria-hidden="true">01</div>
+        <span class="workflow-step__phase">Phase 01</span>
+        <h3 class="workflow-step__title">Estimation &amp; Core Diagnostics</h3>
+        <p class="workflow-step__desc">Thermal imaging analysis, sub-roof moisture mapping, substrate composition classification, and utility path tracking. Full written survey report issued prior to any material commitment.</p>
+      </div>
+
+      <div class="workflow-step" role="listitem">
+        <div class="workflow-step__num" aria-hidden="true">02</div>
+        <span class="workflow-step__phase">Phase 02</span>
+        <h3 class="workflow-step__title">Strip-Out &amp; Substrate Remediation</h3>
+        <p class="workflow-step__desc">Removal of all defective surface material back to solid structural deck or rafter line. Laying heavy-duty BS 5534 compliant vapour-permeable breather membranes across the full substrate before any new material is introduced.</p>
+      </div>
+
+      <div class="workflow-step" role="listitem">
+        <div class="workflow-step__num" aria-hidden="true">03</div>
+        <span class="workflow-step__phase">Phase 03</span>
+        <h3 class="workflow-step__title">Waterproofing Matrix Installation</h3>
+        <p class="workflow-step__desc">Multi-pass mechanical setting of structural roofing courses, tracking precise depth margins and fall specifications. All valley, ridge, and abutment junctions are sealed to Code 5 lead specification before the outer skin is laid.</p>
+      </div>
+
+      <div class="workflow-step" role="listitem">
+        <div class="workflow-step__num" aria-hidden="true">04</div>
+        <span class="workflow-step__phase">Phase 04</span>
+        <h3 class="workflow-step__title">Architectural Setting &amp; Sign-Off</h3>
+        <p class="workflow-step__desc">Precision stone and slate laying using cross-line laser alignments, verified gauge calculations, and high-density polymer joint sealing. Final inspection checklist and client documentation pack issued on completion.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TECHNICAL SPECIFICATION MATRIX (COMPARISON TABLE)
+       ============================================================ -->
+  <section class="spec-table-section" aria-labelledby="table-title">
+    <div class="spec-table-section__header">
+      <span class="section__tag">// Engineering Standards Comparison //</span>
+      <h2 class="section__title" id="table-title">Why Specification<br>Matters</h2>
+      <div class="divider"></div>
+      <p class="section__desc">A direct technical comparison between our engineered roofing standards and standard contractor finishes across North London.</p>
+    </div>
+    <div class="table-wrap" role="region" aria-label="Specification comparison table">
+      <table class="spec-table" aria-label="North London Roofing premium standards vs standard builders">
+        <thead>
+          <tr>
+            <th scope="col">Metric Parameter</th>
+            <th scope="col">NLR Premium Engineering Spec</th>
+            <th scope="col">Standard Contractor Finish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Metric">Membrane Specification</td>
+            <td class="spec-table__us" data-label="NLR Spec">
+              <span class="spec-check" aria-hidden="true"></span>
+              <strong>BS 5534 Breather + GRP Biaxial Laminate</strong> — dual-layer waterproofing system engineered for 25+ year performance
+            </td>
+            <td class="spec-table__them" data-label="Standard">
+              <span class="spec-cross" aria-hidden="true"></span>
+              Single-layer felt (high failure rate within 8–12 years)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Fixings Standard</td>
+            <td class="spec-table__us" data-label="NLR Spec">
+              <span class="spec-check" aria-hidden="true"></span>
+              <strong>Grade 316 Stainless Steel Ring-Shank — 3.5×65mm</strong> — zero corrosion risk across full design life
+            </td>
+            <td class="spec-table__them" data-label="Standard">
+              <span class="spec-cross" aria-hidden="true"></span>
+              Galvanised nails (corrosion and slippage risk in 5–10 years)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Drainage Engineering</td>
+            <td class="spec-table__us" data-label="NLR Spec">
+              <span class="spec-check" aria-hidden="true"></span>
+              <strong>Integrated laser-guided fall metrics</strong> with ACO channel perimeter drainage — zero ponding tolerance
+            </td>
+            <td class="spec-table__them" data-label="Standard">
+              <span class="spec-cross" aria-hidden="true"></span>
+              No fall calculation — surface pooling defects and membrane stress
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Ridge &amp; Valley Sealing</td>
+            <td class="spec-table__us" data-label="NLR Spec">
+              <span class="spec-check" aria-hidden="true"></span>
+              <strong>Code 5 Lead — dressed in situ</strong> with NHL 3.5 lime mortar pointing. Fully thermally compliant
+            </td>
+            <td class="spec-table__them" data-label="Standard">
+              <span class="spec-cross" aria-hidden="true"></span>
+              Dry-ridge clip systems without lead (prone to UV degradation)
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Metric">Warranty &amp; Compliance</td>
+            <td class="spec-table__us" data-label="NLR Spec">
+              <span class="spec-check" aria-hidden="true"></span>
+              <strong>20–25 year structural integrity guarantee</strong> — fully documented, BS 8000-6 compliance
+            </td>
+            <td class="spec-table__them" data-label="Standard">
+              <span class="spec-cross" aria-hidden="true"></span>
+              1–2 year workmanship warranty only (no documentation)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ ACCORDION — OPERATIONAL LOG
+       ============================================================ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <header class="faq__header">
+      <span class="section__tag">// Frequently Answered Operational Log //</span>
+      <h2 class="section__title" id="faq-title">Technical<br>Authority Index</h2>
+      <div class="divider"></div>
+      <p class="section__desc">Common structural roofing questions — answered with engineering precision.</p>
+    </header>
+    <div class="faq__list" id="faqList" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button
+          class="faq-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="faq-body-1"
+          onclick="toggleFaq(this)"
+        >
+          <span class="faq-trigger__q">How do you guarantee a roof surface will not fail or leak over time?</span>
+          <svg class="faq-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-body" id="faq-body-1" role="region">
+          <div class="faq-body__inner">
+            <p class="faq-body__text">Premature roof failure occurs almost exclusively due to poor substrate preparation and inadequate waterproofing layer specification. We excavate through all defective material back to solid structural deck, install BS 5534 compliant breather membranes across every square metre, and use Grade 316 stainless steel fixings that carry zero corrosion risk across the full design life. Every ridge, valley, and abutment junction is sealed to Code 5 lead specification before the outer skin is placed. The structural outcome is backed by a written 20–25 year integrity guarantee.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button
+          class="faq-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="faq-body-2"
+          onclick="toggleFaq(this)"
+        >
+          <span class="faq-trigger__q">What is the difference between GRP fiberglass and traditional felt for flat roofing?</span>
+          <svg class="faq-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-body" id="faq-body-2" role="region">
+          <div class="faq-body__inner">
+            <p class="faq-body__text">GRP fiberglass is thermally bonded under catalysed resin saturation, forming a completely monolithic, seamless membrane with zero joints or lap points — which is where traditional felt systems always fail first. Felt is bitumen-based and degrades under UV exposure, thermal cycling, and freeze-thaw stress within 8–12 years. GRP carries an industry-standard 25-year guarantee, is fully walkable to pedestrian load class specifications, and cannot delaminate, split, or bubble under standing water conditions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button
+          class="faq-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="faq-body-3"
+          onclick="toggleFaq(this)"
+        >
+          <span class="faq-trigger__q">Do you work on listed buildings and heritage properties?</span>
+          <svg class="faq-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-body" id="faq-body-3" role="region">
+          <div class="faq-body__inner">
+            <p class="faq-body__text">Yes. Heritage and listed building work is a core speciality. We work under listed building consent conditions issued by Camden, Islington, Barnet, and Haringey local authorities — specifying hand-dressed Welsh and Spanish natural slate, hydraulic lime mortars (NHL 3.5 and NHL 5), custom cast clay ridge systems, and Code 4–6 lead dressed in-situ to period detail. Full documentation is provided to satisfy conservation officer requirements.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button
+          class="faq-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="faq-body-4"
+          onclick="toggleFaq(this)"
+        >
+          <span class="faq-trigger__q">How long does a structural roof replacement take from survey to completion?</span>
+          <svg class="faq-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-body" id="faq-body-4" role="region">
+          <div class="faq-body__inner">
+            <p class="faq-body__text">A complimentary structural survey and written specification proposal is issued within 48 hours of site visit. Standard residential slate re-roofs (100–200m²) are typically completed in 5–10 working days. Flat roof renewals via GRP system take 3–5 days for the primary substrate work plus 24–48 hours cure time. Complex heritage projects with listed building consent obligations are programme-managed individually. All start dates are confirmed in writing with a fixed material and labour cost schedule.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMMERCIAL VERIFICATION STRIP
+       ============================================================ -->
+  <section class="verify-strip" aria-labelledby="verify-title">
+    <div class="verify-strip__inner">
+      <div class="verify-strip__left">
+        <span class="verify-strip__tag">// Active Field Documentation //</span>
+        <h2 class="verify-strip__title" id="verify-title">Live Work<br>Portfolio</h2>
+        <p class="verify-strip__body">
+          Follow ongoing roofing operations, structural build sequences, and material specifications in real time across our verified TikTok channel. Unedited field documentation from active London job sites.
+        </p>
+        <div class="verify-stats" aria-label="Business statistics">
+          <div class="verify-stat">
+            <span class="verify-stat__num">15<em>+</em></span>
+            <span class="verify-stat__label">Years Active</span>
+          </div>
+          <div class="verify-stat">
+            <span class="verify-stat__num">200<em>+</em></span>
+            <span class="verify-stat__label">Projects Delivered</span>
+          </div>
+          <div class="verify-stat">
+            <span class="verify-stat__num">100<em>%</em></span>
+            <span class="verify-stat__label">Client Retention</span>
+          </div>
+        </div>
+      </div>
+      <div class="verify-strip__right">
+        <a
+          href="https://www.tiktok.com/@northlondonroofing"
+          class="tiktok-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View North London Roofing TikTok portfolio (opens in new tab)"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.75a4.85 4.85 0 01-1.02-.06z"/></svg>
+          @northlondonroofing
+        </a>
+        <a
+          href="tel:+447405315181"
+          class="tiktok-btn"
+          aria-label="Call North London Roofing"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.7 19.79 19.79 0 011.62 3.15 2 2 0 013.6 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.9a16 16 0 006.16 6.16l.93-.93a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          07405 315 181
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — CONVERSION TERMINAL
+       ============================================================ -->
+  <footer class="footer" id="contact" aria-labelledby="footer-form-title">
+    <div class="footer__grid">
+
+      <!-- Brand Column -->
+      <div>
+        <div class="footer__logo">
+          NORTH LONDON<br><em>//</em> ROOFING
+        </div>
+        <p class="footer__tagline">
+          Structural roofing systems built to last a generation. Serving Hampstead, Islington, Camden, Highgate, Crouch End, and surrounding North London boroughs.
+        </p>
+        <nav class="footer__contacts" aria-label="Contact options">
+          <a href="tel:+447405315181" class="footer__contact-item" aria-label="Call 07405 315 181">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.7 19.79 19.79 0 011.62 3.15 2 2 0 013.6 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.9a16 16 0 006.16 6.16l.93-.93a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            07405 315 181
+          </a>
+          <a
+            href="https://wa.me/447405315181?text=Hello%20North%20London%20Roofing%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20a%20structural%20roofing%20inspection."
+            class="footer__contact-item"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Send WhatsApp message"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp: +44 7405 315 181
+          </a>
+          <a
+            href="https://www.tiktok.com/@northlondonroofing"
+            class="footer__contact-item"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View TikTok @northlondonroofing (opens in new tab)"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.75a4.85 4.85 0 01-1.02-.06z"/></svg>
+            @northlondonroofing
+          </a>
+        </nav>
+      </div>
+
+      <!-- Contact Form Column -->
+      <div>
+        <h3 class="footer__form-title" id="footer-form-title">
+          Request a Structural<br>Roofing Inspection
+        </h3>
+        <p class="footer__form-sub">
+          Complimentary structural assessment and specification proposal. Response within 2 working hours.
+        </p>
+        <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="James" autocomplete="given-name" required>
+            </div>
+            <div class="form-field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Harrison" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="james@example.co.uk" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Contact Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+44 7000 000 000" autocomplete="tel">
+          </div>
+          <div class="form-field">
+            <label for="service">Required Service</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service category</option>
+              <option value="slate">Structural Slate Roofing</option>
+              <option value="leadwork">Bespoke Leadwork &amp; Flashing</option>
+              <option value="flat">High-Performance Flat Roofs</option>
+              <option value="inspection">Structural Roofing Inspection</option>
+              <option value="repair">Emergency Repair</option>
+              <option value="other">Other / Multi-Discipline</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message">Project Description</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Describe your property type, approximate roof area, and any specific concerns or requirements..."
+            ></textarea>
+          </div>
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            Transmission received — we will contact you within 2 working hours.
+          </div>
+          <div>
+            <button type="submit" class="btn btn--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Submit Inspection Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">
+        &copy; 2026 NORTH LONDON ROOFING. ARCHITECTURAL ROOF SYSTEMS COMPLIANCE. ALL RIGHTS RESERVED.
+      </p>
+      <nav class="footer__links" aria-label="Quick contact links">
+        <a href="tel:+447405315181" class="footer__link">Call Direct</a>
+        <a
+          href="https://wa.me/447405315181?text=Hello%20North%20London%20Roofing%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20a%20structural%20roofing%20inspection."
+          class="footer__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >WhatsApp</a>
+        <a
+          href="https://www.tiktok.com/@northlondonroofing"
+          class="footer__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >TikTok Portfolio</a>
+        <a href="#services" class="footer__link">Services</a>
+        <a href="#works" class="footer__link">Our Works</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       PROJECT DATA PAYLOAD
+       ============================================================ */
+    var PROJECTS = [
+      {
+        log: '[ LOG 01 ] — Residential Heritage',
+        title: 'The Hampstead Heritage Villa',
+        scope: 'Hampstead, NW3 — Traditional Slate Overhaul',
+        body: 'A Grade II-listed Victorian detached villa presented with critical structural failures across the entirety of its existing clay plain tile system. Decades of deferred maintenance had resulted in saturated rafters, failed mortar pointing at ridge and hip junctions, and widespread slippage along the south-facing elevation. The project demanded a complete strip-out and structural re-lay using hand-dressed Welsh Blue/Grey natural slate to satisfy the listed building consent conditions issued by the London Borough of Camden.',
+        specs: [
+          { key: 'System Type',  val: 'Natural Welsh Blue/Grey Slate — 500×300mm Hand-Dressed' },
+          { key: 'Substrate',    val: 'Full structural timber rafter replacement — C24 graded' },
+          { key: 'Underlay',     val: 'BS 5534 compliant vapour-permeable breather membrane' },
+          { key: 'Fixings',      val: 'Grade 316 stainless steel ring-shank nails — 3.5×65mm' },
+          { key: 'Ridge System', val: 'Custom cast clay roll-top ridge bedded in NHL 3.5 lime mortar' },
+          { key: 'Leadwork',     val: 'Code 5 lead step flashing — all chimney stacks and valleys' },
+          { key: 'Compliance',   val: 'Listed Building Consent — Camden LBC / BS 8000-6' },
+          { key: 'Warranty',     val: '20-year structural integrity guarantee' }
+        ],
+        imgA: {
+          src:     'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=1200',
+          alt:     'Precision slate alignment during installation on south elevation',
+          caption: 'Fig A: Precision Slate Course Alignment — South Elevation'
+        },
+        imgB: {
+          src:     'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200',
+          alt:     'Completed ridgeline with clay roll-top ridge and lime mortar bed',
+          caption: 'Fig B: Completed Ridgeline — Clay Roll-Top / NHL 3.5 Lime Mortar Bed'
+        }
+      },
+      {
+        log: '[ LOG 02 ] — Commercial Residential',
+        title: 'The Islington Flat Roof Atelier',
+        scope: 'Islington, N1 — High-Performance GRP Polyurethane System',
+        body: 'A converted Victorian warehouse-to-residential development in Islington\'s De Beauvoir Town conservation area required a full flat roof renewal across approximately 280m² of accessible terrace space. The existing two-layer felt system had reached complete end-of-life, with repeated ponding failures and three confirmed membrane breaches causing internal water ingress across two residential units. The specification demanded a seamless, monolithic waterproofing solution capable of accommodating the building\'s thermodynamic movement envelope whilst maintaining a fully walkable terrace surface for residential amenity use.',
+        specs: [
+          { key: 'System Type',  val: 'GRP Fiberglass — Owens Corning M Series Biaxial Laminate' },
+          { key: 'Deck Prep',    val: '18mm WBP marine-ply overlay — ring-shank fixed at 150mm centres' },
+          { key: 'Base Layer',   val: 'Polyester tissue mat — fully embedded in catalysed resin' },
+          { key: 'Top Coat',     val: 'Flowcoat finish — RAL 7012 Basalt Grey — 300 micron DFT' },
+          { key: 'Drainage',     val: 'Integrated ACO channel perimeter drains — 110mm outlets' },
+          { key: 'Upstand Ht.',  val: '150mm minimum across all perimeter junctions' },
+          { key: 'Load Rating',  val: 'Class 3 pedestrian walkable surface — 5kN/m²' },
+          { key: 'Warranty',     val: '25-year manufacturer-backed structural integrity' }
+        ],
+        imgA: {
+          src:     'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=1200',
+          alt:     'Seamless GRP base layer application across flat roof deck',
+          caption: 'Fig A: Moisture-Barrier Substrate Application — GRP Biaxial Laminate'
+        },
+        imgB: {
+          src:     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+          alt:     'Integrated ACO perimeter drainage channel installation',
+          caption: 'Fig B: Integrated ACO Perimeter Drainage Channel Installation'
+        }
+      }
+    ];
+
+    /* ============================================================
+       MODAL ENGINE
+       ============================================================ */
+    var overlay      = document.getElementById('specModalOverlay');
+    var modalLog     = document.getElementById('modalLog');
+    var modalTitle   = document.getElementById('modalTitle');
+    var modalScope   = document.getElementById('modalScope');
+    var modalBody    = document.getElementById('modalBody');
+    var modalSpecs   = document.getElementById('modalSpecs');
+    var modalImgA    = document.getElementById('modalImgA');
+    var modalImgB    = document.getElementById('modalImgB');
+    var modalCaptA   = document.getElementById('modalCaptionA');
+    var modalCaptB   = document.getElementById('modalCaptionB');
+    var closeBtn     = document.getElementById('modalCloseBtn');
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openModal(index) {
+      var p = PROJECTS[index];
+      if (!p) return;
+
+      modalLog.textContent   = p.log;
+      modalTitle.textContent = p.title;
+      modalScope.textContent = p.scope;
+      modalBody.textContent  = p.body;
+
+      modalSpecs.innerHTML = '';
+
+      var specLabel = document.createElement('p');
+      specLabel.className   = 'spec-modal__label';
+      specLabel.style.marginTop = '1.5rem';
+      specLabel.textContent = 'Technical Specification';
+      modalSpecs.appendChild(specLabel);
+
+      p.specs.forEach(function(s) {
+        var row = document.createElement('div');
+        row.className = 'spec-row';
+        row.innerHTML =
+          '<span class="spec-row__key">' + escHtml(s.key) + '</span>' +
+          '<span class="spec-row__val">'  + escHtml(s.val) + '</span>';
+        modalSpecs.appendChild(row);
+      });
+
+      modalImgA.src        = p.imgA.src;
+      modalImgA.alt        = p.imgA.alt;
+      modalCaptA.textContent = p.imgA.caption;
+      modalImgB.src        = p.imgB.src;
+      modalImgB.alt        = p.imgB.alt;
+      modalCaptB.textContent = p.imgB.caption;
+
+      overlay.scrollTop = 0;
+      overlay.classList.add('is-active');
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          overlay.classList.add('is-visible');
+        });
+      });
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove('is-visible');
+      function onEnd() {
+        overlay.classList.remove('is-active');
+        document.body.style.overflow = '';
+        overlay.removeEventListener('transitionend', onEnd);
+      }
+      overlay.addEventListener('transitionend', onEnd);
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === overlay) closeModal();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-active')) {
+        closeModal();
+      }
+    });
+
+    /* ============================================================
+       NAV HIDE ON SCROLL DOWN
+       ============================================================ */
+    (function() {
+      var nav    = document.getElementById('mainNav');
+      var lastY  = 0;
+      var ticking = false;
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            var y = window.scrollY;
+            if (y > 100 && y > lastY) {
+              nav.classList.add('nav--hidden');
+            } else {
+              nav.classList.remove('nav--hidden');
+            }
+            lastY   = y;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+
+    /* ============================================================
+       SERVICE SPEC DATA
+       ============================================================ */
+    var SERVICE_SPECS = [
+      {
+        num: '[ SERVICE 01 ] — Structural Roofing',
+        title: 'Structural Slate Roofing',
+        body: 'Engineered Pitched Roofing: Utilises specialised interlocking layout geometry and hand-dressed natural slate to resist massive structural load cycles and thermal movement stresses across North London\'s Victorian and Edwardian housing stock. Includes detailed herringbone slate setting arrays, Code 5 lead edge constraint flashings, and structural polymeric sand-free setting layers that prevent joint failure or moisture ingress completely. Every course is laid to a pre-calculated gauge using cross-line laser levels and BS 5534 fixings protocol.',
+        features: [
+          { label: 'Primary Material',  val: 'Natural Welsh Blue/Grey Slate — 500×300mm Hand-Dressed Grade S1' },
+          { label: 'Substrate Standard', val: 'BS 5534 Breather Membrane + C24 Graded Structural Timber' },
+          { label: 'Fixing Spec',       val: 'Grade 316 Stainless Steel Ring-Shank Nails — 3.5×65mm' },
+          { label: 'Ridge System',      val: 'Cast Clay Roll-Top bedded in NHL 3.5 Hydraulic Lime Mortar' },
+          { label: 'Leadwork',          val: 'Code 5 Lead Step Flashing at all chimney stacks and valley junctions' },
+          { label: 'Compliance',        val: 'BS 8000-6 / Listed Building Consent where applicable' },
+          { label: 'Warranty',          val: '20-year structural integrity guarantee' }
+        ]
+      },
+      {
+        num: '[ SERVICE 02 ] — Weatherproofing Systems',
+        title: 'Bespoke Leadwork',
+        body: 'Vitrified Architectural Weatherproofing: High-precision lead flashing systems featuring ultra-low tolerance joint fabrication at all roof-to-wall, roof-to-chimney, and valley junctions. Dressed precisely over a solid substrate with specialised structural primers applied to all bonding surfaces to guarantee a permanent mechanical and chemical seal. Code 4 through Code 6 sheet lead is dressed in situ using hardwood bossing tools, preventing any cold-crack risk that occurs when lead is pre-formed off-site.',
+        features: [
+          { label: 'Lead Spec',       val: 'Code 4 to Code 6 Milled Lead Sheet — BS EN 12588 Certified' },
+          { label: 'Step Flashing',   val: 'Individual dressed steps at 150mm stagger — all chimney stacks' },
+          { label: 'Valley System',   val: 'Open or closed cut valley — lead lined to Code 5 minimum' },
+          { label: 'Abutment Detail', val: 'Cavity tray and soaker system at all wall-to-pitch junctions' },
+          { label: 'Solder Points',   val: 'Wiped solder joints at all cesspool and internal corner positions' },
+          { label: 'Compliance',      val: 'Lead Sheet Association (LSA) specification compliant' },
+          { label: 'Warranty',        val: '25-year weather exclusion guarantee on all leadwork' }
+        ]
+      },
+      {
+        num: '[ SERVICE 03 ] — Flat Roof Systems',
+        title: 'High-Performance Flat Roofs',
+        body: 'Civil Ground-Level Waterproofing & Drainage Engineering: Advanced GRP fiberglass systems laid over structural marine-ply decking. We deploy laser-guided fall calculation tools, dual-layered geotextile tissue saturation matrices, high-density biaxial laminate base coats catalysed on-site to correct cure temperature specifications, and integrated water run-off gutter and channel systems engineered to eliminate all ponding risk. The GRP membrane is thermally bonded and completely seamless — no lap joints, no seams, and no mechanical fixings through the waterproof layer.',
+        features: [
+          { label: 'System Type',   val: 'GRP Fiberglass — Owens Corning M Series Biaxial Laminate' },
+          { label: 'Deck Spec',     val: '18mm WBP Marine-Ply Overlay — Ring-Shank Fixed @ 150mm' },
+          { label: 'Base Coat',     val: 'Polyester Tissue Mat — Fully Catalysed In-Situ at 2%' },
+          { label: 'Top Coat',      val: 'Flowcoat Finish — RAL 7012 Basalt Grey — 300 Micron DFT' },
+          { label: 'Drainage',      val: 'Integrated ACO Channel Perimeter Drains — 110mm Outlets' },
+          { label: 'Load Rating',   val: 'Class 3 Pedestrian Walkable Surface — 5kN/m²' },
+          { label: 'Warranty',      val: '25-year manufacturer-backed structural integrity guarantee' }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       SERVICE MODAL ENGINE
+       ============================================================ */
+    var svcOverlay   = document.getElementById('svcModalOverlay');
+    var svcCloseBtn  = document.getElementById('svcModalCloseBtn');
+    var svcNum       = document.getElementById('svcModalNum');
+    var svcTitle     = document.getElementById('svcModalTitle');
+    var svcBody      = document.getElementById('svcModalBody');
+    var svcFeatures  = document.getElementById('svcModalFeatures');
+
+    function openServiceModal(index) {
+      var s = SERVICE_SPECS[index];
+      if (!s) return;
+
+      svcNum.textContent   = s.num;
+      svcTitle.textContent = s.title;
+      svcBody.textContent  = s.body;
+      svcFeatures.innerHTML = '';
+
+      s.features.forEach(function(f) {
+        var card = document.createElement('div');
+        card.className = 'svc-feature';
+        card.innerHTML =
+          '<span class="svc-feature__label">' + escHtml(f.label) + '</span>' +
+          '<span class="svc-feature__val">'   + escHtml(f.val)   + '</span>';
+        svcFeatures.appendChild(card);
+      });
+
+      svcOverlay.scrollTop = 0;
+      svcOverlay.classList.add('is-active');
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          svcOverlay.classList.add('is-visible');
+        });
+      });
+      document.body.style.overflow = 'hidden';
+      svcCloseBtn.focus();
+    }
+
+    function closeSvcModal() {
+      svcOverlay.classList.remove('is-visible');
+      function onEnd() {
+        svcOverlay.classList.remove('is-active');
+        document.body.style.overflow = '';
+        svcOverlay.removeEventListener('transitionend', onEnd);
+      }
+      svcOverlay.addEventListener('transitionend', onEnd);
+    }
+
+    function handleSvcOverlayClick(e) {
+      if (e.target === svcOverlay) closeSvcModal();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && svcOverlay.classList.contains('is-active')) {
+        closeSvcModal();
+      }
+    });
+
+    /* ============================================================
+       FAQ ACCORDION ENGINE
+       ============================================================ */
+    function toggleFaq(trigger) {
+      var item    = trigger.closest('.faq-item');
+      var body    = trigger.nextElementSibling;
+      var isOpen  = item.classList.contains('is-open');
+      var bodyId  = trigger.getAttribute('aria-controls');
+
+      document.querySelectorAll('.faq-item.is-open').forEach(function(openItem) {
+        openItem.classList.remove('is-open');
+        openItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* ============================================================
+       CONTACT FORM — CLIENT-SIDE DEMO
+       ============================================================ */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var successEl = document.getElementById('formSuccess');
+      successEl.style.display = 'block';
+      this.reset();
+      setTimeout(function() {
+        successEl.style.display = 'none';
+      }, 7000);
+    });
+  </script>
+</body>
+</html>
